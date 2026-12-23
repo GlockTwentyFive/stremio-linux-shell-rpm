@@ -1,6 +1,6 @@
 Name:           stremio-linux-shell
 Version:        1.3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Native GTK4 client for Stremio on Linux
 
 License:        GPL-3.0-only
@@ -13,6 +13,8 @@ Source3:        com.stremio.Stremio.service
 
 BuildRequires:  rust
 BuildRequires:  cargo
+BuildRequires:  curl
+BuildRequires:  gettext
 BuildRequires:  gtk4-devel
 BuildRequires:  libadwaita-devel
 BuildRequires:  webkitgtk6.0-devel
@@ -39,7 +41,7 @@ install -Dm755 target/release/stremio-linux-shell \
     %{buildroot}%{_libexecdir}/stremio/stremio
 
 # Stremio server
-install -Dm644 data/server.js \
+install -Dm644 target/server/server.js \
     %{buildroot}%{_libexecdir}/stremio/server.js
 
 # Desktop entry
@@ -70,10 +72,10 @@ install -Dm644 data/com.stremio.Stremio.metainfo.xml \
     %{buildroot}%{_metainfodir}/com.stremio.Stremio.metainfo.xml
 
 # Translations
-install -Dm644 po/es/LC_MESSAGES/stremio.mo \
+install -Dm644 target/locale/es/LC_MESSAGES/stremio.mo \
     %{buildroot}%{_datadir}/locale/es/LC_MESSAGES/stremio.mo
 
-install -Dm644 po/fr/LC_MESSAGES/stremio.mo \
+install -Dm644 target/locale/fr/LC_MESSAGES/stremio.mo \
     %{buildroot}%{_datadir}/locale/fr/LC_MESSAGES/stremio.mo
 
 %check
