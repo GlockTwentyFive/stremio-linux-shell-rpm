@@ -1,5 +1,5 @@
 Name:           stremio-linux-shell
-Version:        1.2.2
+Version:        1.3.1
 Release:        1%{?dist}
 Summary:        Native GTK4 client for Stremio on Linux
 
@@ -105,6 +105,9 @@ appstreamcli validate \
 %{_datadir}/locale/fr/LC_MESSAGES/stremio.mo
 
 %changelog
+* Wed Dec 23 2026 GlockTwentyFive <redninjaxbt@gmail.com> - 1.3.1-1
+- Upstream v1.3.1 release
+
 * Sun Oct 11 2026 GlockTwentyFive <redninjaxbt@gmail.com> - 1.2.2-1
 - Upstream v1.2.2 release
 
